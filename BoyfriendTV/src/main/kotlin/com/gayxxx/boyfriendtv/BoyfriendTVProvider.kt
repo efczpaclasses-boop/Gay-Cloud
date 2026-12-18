@@ -21,11 +21,11 @@ class BoyfriendTVProvider : MainAPI() {
     )
 
     private fun Element.toResult(): SearchResponse? {
-        val link = selectFirst("a[href*=/videos/]") ?: return null
+        val link: Element = selectFirst("a[href*=/videos/]") ?: return null
         val href = fixUrlNull(link.attr("href")) ?: return null
         // Skip listing links like /videos/newest/ — real videos have a numeric id.
         if (!Regex("/videos/\\d+").containsMatchIn(href)) return null
-        val img = selectFirst("img")
+        val img: Element? = selectFirst("img")
         val title = link.attr("title").ifBlank { img?.attr("alt").orEmpty() }
             .ifBlank { link.text() }.trim().ifBlank { return null }
         val poster = img?.let { i ->

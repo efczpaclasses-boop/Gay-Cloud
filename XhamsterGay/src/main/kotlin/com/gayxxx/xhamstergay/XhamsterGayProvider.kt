@@ -22,7 +22,7 @@ class XhamsterGayProvider : MainAPI() {
     )
 
     private fun Element.toResult(): SearchResponse? {
-        val link = selectFirst("a.video-thumb-info__name, a[data-role=thumb-link]")
+        val link: Element = selectFirst("a.video-thumb-info__name, a[data-role=thumb-link]")
             ?: selectFirst("a[href*=/videos/]") ?: return null
         val href = fixUrlNull(link.attr("href"))?.takeIf { it.contains("/videos/") } ?: return null
         val title = link.attr("title").ifBlank { link.text() }.trim()

@@ -20,7 +20,7 @@ jobs:
       - name: Build extensions and catalogue
         run: |
           chmod +x gradlew
-          ./gradlew make makePluginsJson
+          ./gradlew --continue make makePluginsJson
           mkdir public
           cp */build/*.cs3 public/
           cp build/plugins.json public/

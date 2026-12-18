@@ -28,10 +28,10 @@ class XvideosGayProvider : MainAPI() {
     }
 
     private fun Element.toResult(): SearchResponse? {
-        val link = selectFirst("p.title a, .thumb a") ?: return null
+        val link: Element = selectFirst("p.title a, .thumb a") ?: return null
         val href = fixUrlNull(link.attr("href"))?.takeIf { it.contains("/video") } ?: return null
         val title = link.attr("title").ifBlank { link.text() }.trim().ifBlank { return null }
-        val img = selectFirst("img")
+        val img: Element? = selectFirst("img")
         val poster = img?.attr("data-src")?.ifBlank { null } ?: img?.attr("src")
         return newMovieSearchResponse(title, href, TvType.NSFW) { posterUrl = poster }
     }
