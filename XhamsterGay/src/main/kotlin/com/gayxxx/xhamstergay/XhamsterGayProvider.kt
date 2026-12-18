@@ -25,10 +25,11 @@ class XhamsterGayProvider : MainAPI() {
         val link: Element = selectFirst("a.video-thumb-info__name, a[data-role=thumb-link]")
             ?: selectFirst("a[href*=/videos/]") ?: return null
         val href = fixUrlNull(link.attr("href"))?.takeIf { it.contains("/videos/") } ?: return null
+        val img: Element? = selectFirst("img")
         val title = link.attr("title").ifBlank { link.text() }.trim()
-            .ifBlank { selectFirst("img")?.attr("alt")?.trim().orEmpty() }
+            .ifBlank { img?.attr("alt")?.trim().orEmpty() }
             .ifBlank { return null }
-        val poster = selectFirst("img")?.let { it.attr("src").ifBlank { it.attr("data-src") } }
+        val poster = img?.attr("src")?.ifBlank { img.attr("data-src") }
         return newMovieSearchResponse(title, href, TvType.NSFW) { posterUrl = poster }
     }
 
