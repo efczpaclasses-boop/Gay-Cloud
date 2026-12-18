@@ -1,0 +1,8 @@
+{
+  "name": "Gay Cloud",
+  "description": "18+ gay CloudStream extensions built from source. Adults only.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/efczpaclasses-boop/Gay-Cloud/builds/plugins.json"
+  ]
+}
